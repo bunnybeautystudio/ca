@@ -219,7 +219,7 @@ footer{background:var(--dark);padding:20px;text-align:center}
     <h3 id="info-h3" style="margin-bottom:13px">Your Information</h3>
     <div class="form-box">
       <div class="field"><span class="flbl" id="l-name">Name *</span><input type="text" id="f-name" placeholder="WeChat or RED (Xiaohongshu) name recommended"></div>
-      <div class="field"><span class="flbl" id="l-phone">Phone (optional)</span><input type="tel" id="f-phone" placeholder="(604) 000-0000"></div>
+      <div class="field"><span class="flbl" id="l-phone">Phone *</span><input type="tel" id="f-phone" placeholder="(604) 000-0000" required></div>
       <div class="field"><span class="flbl" id="l-email">Email (optional)</span><input type="email" id="f-email" placeholder="your@email.com"></div>
       <div class="field" style="margin-bottom:0"><span class="flbl" id="l-notes">Notes (optional)</span><textarea id="f-notes" rows="3" placeholder="Allergies / current lashes / desired look..."></textarea></div>
     </div>
@@ -402,7 +402,7 @@ var TX={
     toNew:'New Client',toNewB:'Free lower lashes',toRefB:'50% off',toRet:'Returning',toRetB:'Welcome back',toRef:'Refill',
     styleH3:'Choose Your Style',btn2:'Next: Your Info',bk1:'Back',
     infoH3:'Your Information',bk2:'Back',
-    lName:'Name *',lPhone:'Phone (optional)',lEmail:'Email (optional)',lNotes:'Notes (optional)',
+    lName:'Name *',lPhone:'Phone *',lEmail:'Email (optional)',lNotes:'Notes (optional)',
     namePH:'WeChat or RED (Xiaohongshu) name recommended',notesPH:'Allergies / current lashes / desired look...',
     btn3:'Review Booking',revH3:'Review & Confirm',bk3:'Edit',
     cNotice:'Please cancel or reschedule at least 3 days in advance. Within 3 days, please contact us directly.',
@@ -482,7 +482,7 @@ var TX={
     toNew:'新客',toNewB:'赠送下睫毛',toRefB:'统一半价',toRet:'老客',toRetB:'欢迎回来',toRef:'补睫',
     styleH3:'选择款式',btn2:'下一步：填写信息',bk1:'返回',
     infoH3:'填写信息',bk2:'返回',
-    lName:'称呼 *',lPhone:'电话 (选填)',lEmail:'邮箱 (选填)',lNotes:'备注 (选填)',
+    lName:'称呼 *',lPhone:'电话 *',lEmail:'邮箱 (选填)',lNotes:'备注 (选填)',
     namePH:'建议填写微信或小红书名字',notesPH:'过敏史 / 目前眼睫情况 / 期望效果...',
     btn3:'查看预约详情',revH3:'确认预约信息',bk3:'修改',
     cNotice:'请提前 3天 取消或改期，3天内请直接联系我们。',
@@ -959,7 +959,9 @@ function init(){
   g('bk2').addEventListener('click',function(){goStep(2);});
   g('bk3').addEventListener('click',function(){goStep(3);});
   g('btn-ok').addEventListener('click',doConfirm);
-  g('f-name').addEventListener('input',function(){g('btn3').disabled=!g('f-name').value.trim();});
+  function chkInfo(){g('btn3').disabled=!(g('f-name').value.trim()&&g('f-phone').value.trim());}
+  g('f-name').addEventListener('input',chkInfo);
+  g('f-phone').addEventListener('input',chkInfo);
   g('gc-btn').addEventListener('click',function(){if(gcStr)window.open(gcStr,'_blank');});
   g('ac-more').addEventListener('click',function(){scrollSec('care-sec');});
   g('lock-link').addEventListener('click',function(){scrollSec('member-sec');});
