@@ -929,8 +929,7 @@ function renderStatic(){
   });
   var ad=g('ad-rows');ad.innerHTML='';
   t.addons.forEach(function(x){ad.innerHTML+='<div class="pt-row"><div class="pt-name">'+x[0]+'</div><div class="pt-new">+$'+x[1]+'</div><div class="pt-std">+$'+x[2]+'</div></div>';});
-  var hc=g('hrs-card');hc.innerHTML='';
-  t.hrs.forEach(function(r){var cl=r[1]==='Closed'||r[1].includes('休息');hc.innerHTML+='<div class="hr"><span>'+r[0]+'</span><span class="'+(cl?'hc':'')+'">'+r[1]+'</span></div>';});
+  
   var pc=g('pk-card');pc.innerHTML='';
   t.pk.forEach(function(p){pc.innerHTML+='<div class="ir"><span class="ii">'+p.i+'</span><div><div class="il">'+p.l+'</div><div class="iv">'+p.v+'</div></div></div>';});
   var af=g('ac-full');af.innerHTML='';
