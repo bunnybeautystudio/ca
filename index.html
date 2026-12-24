@@ -753,9 +753,9 @@ function renderCards(){
   var isRef=S.ctype==='refill';
   STYLES.forEach(function(s){
     var p=getPrice(s,S.ctype);
-    var name=s.cn+' · '+s.en;
+    var name=(lang==='cn'?s.cn:s.en);
     if(isRef)name=(lang==='cn'?s.cn+'补睫':s.en+' Refill');
-    var sub=s.scn+' · '+s.sen;
+    var sub=(lang==='cn'?s.scn:s.sen);
     var pr=p.label;
     var durLabel=isRef?s.fd:s.dur;
     var div=document.createElement('div');div.className='bc';div.id='bc'+s.id;
