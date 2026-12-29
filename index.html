@@ -677,7 +677,8 @@ function cBusy(d,t){
   var ss=vanInstant(d.getFullYear(),d.getMonth()+1,d.getDate(),h,m),se=new Date(ss.getTime()+120*60000);
   return busy.some(function(b){return ss<b.e&&se>b.s;});
 }
-function isAvail(d,t){return!lBusy(d,t)&&!cBusy(d,t);}
+function isPastSlot(d,t){var h=parseInt(t.split(':')[0]),m=parseInt(t.split(':')[1]);return vanInstant(d.getFullYear(),d.getMonth()+1,d.getDate(),h,m)<=new Date();}
+function isAvail(d,t){return!isPastSlot(d,t)&&!lBusy(d,t)&&!cBusy(d,t);}
 
 function gcReq(params){
   return new Promise(function(resolve){
