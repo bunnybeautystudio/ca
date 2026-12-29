@@ -194,7 +194,7 @@ footer{background:var(--dark);padding:20px;text-align:center}
     <div class="cal-grid" id="cal-grid"></div>
     <div id="time-sec" class="hidden">
       <h3 id="time-h3" style="margin-bottom:11px">Available Times</h3>
-      <div class="time-grid" id="time-grid"></div>
+      <div id="tz-note" style="display:none;background:#faf3ec;border:1px solid #ead9c8;color:#8a6d4f;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;margin:0 0 12px"></div><div class="time-grid" id="time-grid"></div>
     </div>
     <button class="btn" id="btn1" disabled>Next: Choose Style</button>
   </div>
@@ -593,6 +593,37 @@ function fmtShort(d){
 }
 function fmtT(t){var p=t.split(':'),h=parseInt(p[0]),m=p[1],ap=h>=12?'PM':'AM',h12=h===0?12:h>12?h-12:h;return h12+':'+m+' '+ap;}
 function gcFmt(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';}
+/* All appointment times are Vancouver (America/Vancouver) time, no matter where the visitor is. */
+var VAN_TZ='America/Vancouver';
+function vanOffsetMs(date){
+  var parts=new Intl.DateTimeFormat('en-US',{timeZone:VAN_TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(date);
+  var o={};parts.forEach(function(x){o[x.type]=x.value;});
+  var asUTC=Date.UTC(+o.year,+o.month-1,+o.day,(+o.hour)%24,+o.minute,+o.second);
+  return asUTC-date.getTime();
+}
+function vanInstant(y,mo,d,h,mi){
+  var guess=Date.UTC(y,mo-1,d,h,mi,0);
+  var inst=new Date(guess-vanOffsetMs(new Date(guess)));
+  inst=new Date(guess-vanOffsetMs(inst));
+  return inst;
+}
+function vanTodayKey(){
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:VAN_TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var o={};parts.forEach(function(x){o[x.type]=x.value;});
+  return o.year+'-'+o.month+'-'+o.day;
+}
+function tzLabel(){
+  var ab=new Intl.DateTimeFormat('en-US',{timeZone:VAN_TZ,timeZoneName:'short'}).formatToParts(new Date()).filter(function(x){return x.type==='timeZoneName';})[0].value;
+  return lang==='cn'?('温哥华时间 '+ab):('Vancouver time '+ab);
+}
+function visitorTzNote(){
+  var vt='';try{vt=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  if(!vt||vt===VAN_TZ)return '';
+  return lang==='cn'?('💛 以下均为温哥华时间，请按温哥华时间到店哦。'):('💛 All times are Vancouver time. Please arrive by Vancouver time.');
+}
+function fmtTz(t){return fmtT(t)+' '+tzLabel();}
+function gcFmtUTC(d){return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';}
+
 
 /* ✅ FIX 1: Renamed from scrollTo → scrollSec to avoid overriding window.scrollTo */
 function scrollSec(id){
@@ -643,7 +674,7 @@ function lBusy(d,t){
 function cBusy(d,t){
   if(!busy.length)return false;
   var h=parseInt(t.split(':')[0]),m=parseInt(t.split(':')[1]);
-  var ss=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m,0),se=new Date(ss.getTime()+120*60000);
+  var ss=vanInstant(d.getFullYear(),d.getMonth()+1,d.getDate(),h,m),se=new Date(ss.getTime()+120*60000);
   return busy.some(function(b){return ss<b.e&&se>b.s;});
 }
 function isAvail(d,t){return!lBusy(d,t)&&!cBusy(d,t);}
@@ -687,7 +718,7 @@ function fetchBusy(){
 }
 
 function renderCal(){
-  var now=new Date(),today=new Date(now);today.setHours(0,0,0,0);
+  var tk=vanTodayKey().split('-'),today=new Date(+tk[0],+tk[1]-1,+tk[2]);
   var t=L();
   var mLabel=lang==='en'?t.months[calM]+' '+calY:calY+'年'+t.months[calM];
   g('cal-m').textContent=mLabel;
@@ -718,7 +749,8 @@ function pickDate(d){
   g('btn1').disabled=true;
   renderCal();
   var sl=getSlots(d),av=sl.filter(function(t){return isAvail(d,t);});
-  g('time-h3').textContent=(lang==='cn'?'选择时间 - ':'Available Times - ')+fmtShort(d);
+  g('time-h3').textContent=(lang==='cn'?'选择时间（温哥华时间）- ':'Available Times (Vancouver time) - ')+fmtShort(d);
+  var tn=g('tz-note');if(tn){var note=visitorTzNote();tn.textContent=note;tn.style.display=note?'block':'none';}
   var tg=g('time-grid');tg.innerHTML='';
   if(!av.length){
     tg.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:14px;font-size:13px;color:var(--hint)">'+(lang==='cn'?'当天已满，请选择其他日期':'No availability — please pick another date')+'</div>';
@@ -797,7 +829,7 @@ function renderReview(){
   var rk=L().rk,ct=L().ct;
   var pH=p.orig?'<span style="text-decoration:line-through;color:var(--hint);font-size:12px">'+p.orig+'</span> <strong style="color:var(--bronze)">'+p.label+'</strong> <span style="font-size:10px;background:var(--sl);color:var(--bronze);padding:1px 6px;border-radius:8px">'+p.tag+'</span>':'<strong style="color:var(--bronze)">'+p.label+'</strong>';
   var durLabel=isRef?svc.fd:svc.dur;
-  g('rev-card').innerHTML=[[rk.style,'<strong>'+label+'</strong>'],[rk.type,ct[S.ctype]],[rk.date,fmtDate(S.date)],[rk.time,fmtT(S.time)],[rk.dur,durLabel],[rk.price,pH],[rk.name,S.name],[rk.phone,S.phone||(lang==='cn'?'未填':'N/A')],[rk.email,S.email||(lang==='cn'?'未填':'N/A')],[rk.notes,S.notes||(lang==='cn'?'无':'None')]].map(function(r){return'<div class="rr"><span class="rk">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>';}).join('');
+  g('rev-card').innerHTML=[[rk.style,'<strong>'+label+'</strong>'],[rk.type,ct[S.ctype]],[rk.date,fmtDate(S.date)],[rk.time,fmtTz(S.time)],[rk.dur,durLabel],[rk.price,pH],[rk.name,S.name],[rk.phone,S.phone||(lang==='cn'?'未填':'N/A')],[rk.email,S.email||(lang==='cn'?'未填':'N/A')],[rk.notes,S.notes||(lang==='cn'?'无':'None')]].map(function(r){return'<div class="rr"><span class="rk">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>';}).join('');
 }
 
 function doConfirm(){
@@ -806,15 +838,15 @@ function doConfirm(){
   var isRef=S.ctype==='refill',s=S.svc,p=getPrice(s,S.ctype);
   var label=lang==='cn'?(isRef?s.cn+'补睫':s.cn):(isRef?s.en+' Refill':s.en);
   var pts=key.split('-'),h=parseInt(S.time.split(':')[0]),mi=parseInt(S.time.split(':')[1]);
-  var st=new Date(parseInt(pts[0]),parseInt(pts[1])-1,parseInt(pts[2]),h,mi,0);
+  var st=vanInstant(parseInt(pts[0]),parseInt(pts[1]),parseInt(pts[2]),h,mi);
   var dm=isRef?75:120,en=new Date(st.getTime()+dm*60000);
   var bid=genId();
   var cd='Bunny Beauty Studio\n7151 No. 5 Rd, Richmond, BC\n(236) 996-7087\nWeChat: BunnyBeauty_Studio\n\nStyle: '+label+'\nPrice: '+p.label+(p.tag?' ('+p.tag+')':'')+'\nRef: '+bid+'\n\nCancel: 3 days notice required.';
-  gcStr='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Bunny Beauty - '+label+' - '+S.name)+'&dates='+gcFmt(st)+'/'+gcFmt(en)+'&details='+encodeURIComponent(cd)+'&location='+encodeURIComponent('7151 No. 5 Rd, Richmond, BC');
+  gcStr='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Bunny Beauty - '+label+' - '+S.name)+'&dates='+gcFmtUTC(st)+'/'+gcFmtUTC(en)+'&ctz='+encodeURIComponent(VAN_TZ)+'&details='+encodeURIComponent(cd)+'&location='+encodeURIComponent('7151 No. 5 Rd, Richmond, BC');
   g('gc-url').value=gcStr;g('ref-n').textContent=bid;
   var rk=L().rk,p2=getPrice(s,S.ctype);
   var sp=p2.orig?'<span style="text-decoration:line-through;color:var(--hint);font-size:12px">'+p2.orig+'</span> <strong style="color:var(--bronze)">'+p2.label+'</strong>':'<strong style="color:var(--bronze)">'+p2.label+'</strong>';
-  g('conf-sum').innerHTML=[[rk.style,'<strong>'+label+'</strong>'],[rk.date,fmtDate(S.date)],[rk.time,fmtT(S.time)],[rk.price,sp],[rk.name,S.name]].map(function(r){return'<div class="rr"><span class="rk">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>';}).join('');
+  g('conf-sum').innerHTML=[[rk.style,'<strong>'+label+'</strong>'],[rk.date,fmtDate(S.date)],[rk.time,fmtTz(S.time)],[rk.price,sp],[rk.name,S.name]].map(function(r){return'<div class="rr"><span class="rk">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>';}).join('');
   var lc=g('loc-c');lc.innerHTML='';
   L().pk.forEach(function(pk){lc.innerHTML+='<div class="ir"><span class="ii">'+pk.i+'</span><div><div class="il">'+pk.l+'</div><div class="iv">'+pk.v+'</div></div></div>';});
   var am=g('ac-m');am.innerHTML='';
@@ -834,9 +866,9 @@ function lookupBooking(){
   var bk=ld('bk:'+ref);
   if(!bk){res.innerHTML='<div class="notice" style="text-align:center">'+t.nf+' <strong>'+ref+'</strong><br><span style="font-size:12px">'+t.nfS+'</span></div>';return;}
   if(bk.status==='cancelled'){res.innerHTML='<div class="notice" style="text-align:center">'+t.cancelled+'</div>';return;}
-  var appt=new Date(bk.dateKey+'T'+bk.time+':00'),dl=Math.floor((appt-new Date())/86400000),can=dl>=3;
+  var dp=bk.dateKey.split('-'),tp=bk.time.split(':'),appt=vanInstant(+dp[0],+dp[1],+dp[2],+tp[0],+tp[1]),dl=Math.floor((appt-new Date())/86400000),can=dl>=3;
   var html='<div class="card" style="margin-bottom:12px">';
-  [[t.rk.style,bk.style],[t.rk.date,bk.dateKey],[t.rk.time,fmtT(bk.time)],[t.rk.name,bk.name],[t.rk.price,bk.price]].forEach(function(r){html+='<div class="rr"><span class="rk">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>';});
+  [[t.rk.style,bk.style],[t.rk.date,bk.dateKey],[t.rk.time,fmtTz(bk.time)],[t.rk.name,bk.name],[t.rk.price,bk.price]].forEach(function(r){html+='<div class="rr"><span class="rk">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>';});
   html+='</div>';
   if(can){
     html+='<div class="notice">'+t.dOk+' <strong style="color:var(--bronze)">'+dl+'</strong> '+t.dOkU+'</div>';
@@ -945,7 +977,7 @@ function copyWx(){
 
 function init(){
   var saved=ld('bunny-v9');if(saved)BOOKED=saved;
-  var now=new Date();calY=now.getFullYear();calM=now.getMonth();
+  var now=new Date();var _tk=vanTodayKey().split('-');calY=+_tk[0];calM=+_tk[1]-1;
   applyLang();renderStatic();renderCards();renderProg();renderCal();
   fetchBusy();
 
