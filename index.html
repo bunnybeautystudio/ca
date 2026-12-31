@@ -973,7 +973,7 @@ function renderStatic(){
   var t=L();
   var pr=g('pr-rows');pr.innerHTML='';
   STYLES.forEach(function(s){
-    pr.innerHTML+='<div class="pt-row"><div><div class="pt-name">'+s.em+' '+s.cn+'</div><div class="pt-sub">'+s.en+'</div></div>'+(s.fx?'<div class="pt-new" style="grid-column:2/4">$'+s.rp+'+</div>':'<div class="pt-new">$'+s.rp+'</div><div class="pt-std">$'+s.p27+'</div>')+'</div>';
+    pr.innerHTML+='<div class="pt-row"><div><div class="pt-name">'+s.em+' '+(lang==='cn'?s.cn:s.en)+'</div><div class="pt-sub">'+(lang==='cn'?s.en:s.cn)+'</div></div>'+(s.fx?'<div class="pt-new" style="grid-column:2/4">$'+s.rp+'+</div>':'<div class="pt-new">$'+s.rp+'</div><div class="pt-std">$'+s.p27+'</div>')+'</div>';
   });
   var ad=g('ad-rows');ad.innerHTML='';
   t.addons.forEach(function(x){ad.innerHTML+='<div class="pt-row"><div class="pt-name">'+x[0]+'</div><div class="pt-new">+$'+x[1]+'</div><div class="pt-std">+$'+x[2]+'</div></div>';});
