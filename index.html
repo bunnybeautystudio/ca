@@ -169,8 +169,8 @@ footer{background:var(--dark);padding:20px;text-align:center}
   </div>
   <div class="nav-right">
     <div class="lang-sw">
-      <button class="lb active" id="btn-cn">&#20013;&#25991;</button>
-      <button class="lb" id="btn-en">EN</button>
+      <button class="lb" id="btn-cn">&#20013;&#25991;</button>
+      <button class="lb active" id="btn-en">EN</button>
     </div>
     <button class="nav-book" id="nav-btn">Book</button>
   </div>
@@ -944,7 +944,7 @@ function applyLang(){
   g('ct-h').textContent=t.ctH;g('ph-l').textContent=t.phL;g('wc-l').textContent=t.wcL;
   g('dir-h').textContent=t.dirH;g('ac-h').textContent=t.acH;g('ac-more').textContent=t.acMore;
   g('pr-tag').textContent=t.prTag;g('pr-h2').textContent=t.prH2;
-  g('bd-b').textContent=t.bdB;g('bd-c').textContent=t.bdC;
+  if(g('bd-b'))g('bd-b').textContent=t.bdB;g('bd-c').textContent=t.bdC;
   g('pt-head').innerHTML='<div>'+t.ptHead[0]+'</div><div style="text-align:center">'+t.ptHead[1]+'</div><div style="text-align:center;color:var(--hint);font-weight:400">'+t.ptHead[2]+'</div>';
   g('price-lock-note').innerHTML='<div>'+t.priceLockNote[0]+'</div><div>'+t.priceLockNote[1]+'</div><button class="lock-btn" id="lock-btn">'+t.lockBtn+'</button>';
   g('addon-note').textContent=t.addonNote;
