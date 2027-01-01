@@ -452,7 +452,7 @@ var TX={
     prTag:'Pricing',prH2:'Services & Pricing',
     ptHead:['Style','Regular','Member'],
     rfT:'✿ Refill',rfS:'Within 2 weeks · 50%+ retention',rfV:'50% off',
-    adHead:['Add-ons','Regular','Member'],addons:[['Extra density',8,8],['Lower lashes',8,10],['Removal (other salon\'s work)',8,8]],
+    adHead:['Add-ons','Regular','Member'],addons:[['Extra density',0,8],['Lower lashes',8,10],['Removal (other salon\'s work)',8,8]],
     lockBox:'Members keep the member prices above — no increase. Join any prepaid membership to enjoy member pricing. Balance never expires, and you can switch styles anytime.',
     lockLink:'See membership perks ↓',
     mbTag:'Membership',mbH2:'Prepaid Membership',
@@ -531,7 +531,7 @@ var TX={
     prTag:'价目表',prH2:'服务价格',
     ptHead:['款式','普通价','会员价'],
     rfT:'✿ 补睫',rfS:'两周内 · 保留50%以上',rfV:'统一半价',
-    adHead:['加购项目','普通价','会员价'],addons:[['加密',8,8],['下睫毛',8,10],['卸除非本店睫毛',8,8]],
+    adHead:['加购项目','普通价','会员价'],addons:[['加密',0,8],['下睫毛',8,10],['卸除非本店睫毛',8,8]],
     lockBox:'会员价格不变：办理任意一张充值会员卡，即可按上表会员价扣款。余额不过期，可随意换款。',
     lockLink:'查看充值会员福利 ↓',
     mbTag:'充值会员',mbH2:'充值会员 · 会员特惠价',
@@ -977,7 +977,7 @@ function renderStatic(){
     pr.innerHTML+='<div class="pt-row"><div><div class="pt-name">'+s.em+' '+(lang==='cn'?s.cn:s.en)+'</div><div class="pt-sub">'+(lang==='cn'?s.en:s.cn)+'</div></div>'+'<div class="pt-new">$'+s.p27+'</div><div class="pt-mem">$'+s.rp+'</div>'+'</div>';
   });
   var ad=g('ad-rows');ad.innerHTML='';
-  t.addons.forEach(function(x){ad.innerHTML+='<div class="pt-row"><div class="pt-name">'+x[0]+'</div><div class="pt-new">+$'+x[2]+'</div><div class="pt-mem">+$'+x[1]+'</div></div>';});
+  t.addons.forEach(function(x){ad.innerHTML+='<div class="pt-row"><div class="pt-name">'+x[0]+'</div><div class="pt-new">+$'+x[2]+'</div><div class="pt-mem">'+(x[1]===0?(lang==='cn'?'免费':'Free'):'+$'+x[1])+'</div></div>';});
   
   var pc=g('pk-card');pc.innerHTML='';
   t.pk.forEach(function(p){pc.innerHTML+='<div class="ir"><span class="ii">'+p.i+'</span><div><div class="il">'+p.l+'</div><div class="iv">'+p.v+'</div></div></div>';});
