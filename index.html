@@ -656,9 +656,9 @@ function setNav(b){document.querySelectorAll('.bn').forEach(function(x){x.classL
 function getPrice(s,ct){
   /* No new-client discount. Booking flow shows a "from" price with "+", no strikethrough. */
   /* Main price for everyone = rp. New clients get free lower lashes instead of a discount. */
-  if(ct==='new')return{label:'$'+s.p27+'+',orig:'',tag:L().toNewB};
+  if(ct==='new')return{label:'$'+s.p27,orig:'',tag:L().toNewB};
   if(ct==='refill')return{label:L().rfV,orig:'',tag:''};
-  return{label:'$'+s.p27+'+',orig:'',tag:''};
+  return{label:'$'+s.p27,orig:'',tag:''};
 }
 function isBiWed(d){if(d.getDay()!==3)return false;var ref=new Date(2026,4,13),diff=Math.round((d-ref)/86400000);return diff>=0&&diff%14===0;}
 
@@ -808,7 +808,7 @@ function renderCards(){
     var div=document.createElement('div');div.className='bc';div.id='bc'+s.id;
     var h='<div class="bc-em">'+s.em+'</div><div class="bc-nm">'+name+'</div><div class="bc-sb">'+sub+'</div>';
     h+='<div class="bc-pr">'+pr+'</div>';
-    if(!isRef)h+='<div class="bc-mem">'+(lang==='cn'?'会员 $':'Member $')+s.rp+(s.fx?'+':'')+'</div>';
+    if(!isRef)h+='<div class="bc-mem">'+(lang==='cn'?'会员 $':'Member $')+s.rp+'</div>';
     if(S.ctype&&p.tag)h+='<span class="bc-tg">'+p.tag+'</span>';
     h+='<div class="bc-dr">'+durLabel+'</div>';
     div.innerHTML=h;div.addEventListener('click',function(){pickSvc(s);});
@@ -974,7 +974,7 @@ function renderStatic(){
   var t=L();
   var pr=g('pr-rows');pr.innerHTML='';
   STYLES.forEach(function(s){
-    pr.innerHTML+='<div class="pt-row"><div><div class="pt-name">'+s.em+' '+(lang==='cn'?s.cn:s.en)+'</div><div class="pt-sub">'+(lang==='cn'?s.en:s.cn)+'</div></div>'+(s.fx?'<div class="pt-new" style="grid-column:2/4">$'+s.p27+'+</div>':'<div class="pt-new">$'+s.p27+'</div><div class="pt-mem">$'+s.rp+'</div>')+'</div>';
+    pr.innerHTML+='<div class="pt-row"><div><div class="pt-name">'+s.em+' '+(lang==='cn'?s.cn:s.en)+'</div><div class="pt-sub">'+(lang==='cn'?s.en:s.cn)+'</div></div>'+'<div class="pt-new">$'+s.p27+'</div><div class="pt-mem">$'+s.rp+'</div>'+'</div>';
   });
   var ad=g('ad-rows');ad.innerHTML='';
   t.addons.forEach(function(x){ad.innerHTML+='<div class="pt-row"><div class="pt-name">'+x[0]+'</div><div class="pt-new">+$'+x[2]+'</div><div class="pt-mem">+$'+x[1]+'</div></div>';});
