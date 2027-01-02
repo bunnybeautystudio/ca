@@ -46,14 +46,14 @@ nav{background:var(--sand);padding:0 16px;position:sticky;top:0;z-index:200}
 .sec-tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-bottom:7px;display:flex;align-items:center;gap:7px}
 .sec-tag::before{content:'';width:14px;height:1.5px;background:var(--sand);display:block}
 .price-table{background:var(--w);border-radius:var(--r16);border:1px solid var(--bdr);overflow:hidden;margin-bottom:10px}
-.pt-head{display:grid;grid-template-columns:1fr 80px 80px;background:linear-gradient(to left,transparent 94px,#efe4d2 94px,#efe4d2 174px,transparent 174px),var(--sl);padding:10px 14px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em;border-bottom:1px solid var(--bdr)}
-.pt-row{display:grid;grid-template-columns:1fr 80px 80px;background:linear-gradient(to left,transparent 94px,#f7f1e6 94px,#f7f1e6 174px,transparent 174px);padding:12px 14px;border-bottom:1px solid var(--bdr);align-items:center}
+.pt-head{display:grid;grid-template-columns:1fr 130px;background:var(--sl);padding:10px 14px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em;border-bottom:1px solid var(--bdr)}
+.pt-row{display:grid;grid-template-columns:1fr 130px;padding:12px 14px;border-bottom:1px solid var(--bdr);align-items:center}
 .pt-row:last-child{border-bottom:none}
 .pt-name{font-size:14px;font-weight:500}.pt-sub{font-size:14px;color:var(--hint)}
 .pt-orig{font-size:13px;text-align:center;color:var(--bdr);text-decoration:line-through}
 .pt-new{font-size:16px;text-align:center;color:var(--bronze);font-weight:700}
 .pt-ret{font-size:15px;text-align:center;color:var(--sd);font-weight:600}
-.pt-std{font-size:13px;text-align:center;color:var(--hint);font-weight:400}.pt-mem{font-size:12px;text-align:center;color:#9a5b4f;font-weight:400}.bc-mem{font-size:10.5px;color:#9a5b4f;margin-top:1px}
+.pt-std{font-size:13px;text-align:center;color:var(--hint);font-weight:400}.pt-price{position:relative;text-align:center;padding-bottom:14px}.pt-mem{position:absolute;right:2px;bottom:-2px;font-size:11px;color:#9a5b4f;font-weight:400;white-space:nowrap}.bc-mem{font-size:10.5px;color:#9a5b4f;margin-top:1px}
 .conf-note{background:var(--w);border:1px solid var(--bdr);border-radius:var(--r16);padding:12px 16px;margin-bottom:12px;font-size:13px;color:var(--muted);line-height:1.9;text-align:center}
 .lock-btn{display:block;width:100%;margin-top:10px;background:var(--bronze);color:#fff;border:none;border-radius:var(--r10);padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .lock-box{font-size:12px;color:var(--muted);line-height:1.7;margin:2px 2px 6px}
@@ -462,9 +462,9 @@ var TX={
     ctH:'Contact Us',phL:'Phone / Text',wcL:'WeChat',
     dirH:'Getting Here',acH:'Aftercare Reminders',acMore:'View full aftercare guide',
     prTag:'Pricing',prH2:'Services & Pricing',
-    ptHead:['Style','Regular','Member'],
+    ptHead:['Style','Price'],
     rfT:'✿ Refill',rfS:'Within 2 weeks · 50%+ retention',rfV:'50% off',
-    adHead:['Add-ons','Regular','Member'],addons:[['Extra density',0,8],['Lower lashes',8,10],['Removal (other salon\'s work)',8,8]],
+    adHead:['Add-ons','Price'],addons:[['Extra density',0,8],['Lower lashes',8,10],['Removal (other salon\'s work)',8,8]],
     lockBox:'Members keep the member prices above — no increase. Join any prepaid membership to enjoy member pricing. Balance never expires, and you can switch styles anytime.',
     lockLink:'See membership perks ↓',
     mbTag:'Membership',mbH2:'Prepaid Membership',
@@ -541,9 +541,9 @@ var TX={
     ctH:'联系我们',phL:'电话 / 短信',wcL:'微信',
     dirH:'到店指引',acH:'护理提醒',acMore:'查看完整护理指南',
     prTag:'价目表',prH2:'服务价格',
-    ptHead:['款式','普通价','会员价'],
+    ptHead:['款式','价格'],
     rfT:'✿ 补睫',rfS:'两周内 · 保留50%以上',rfV:'统一半价',
-    adHead:['加购项目','普通价','会员价'],addons:[['加密',0,8],['下睫毛',8,10],['卸除非本店睫毛',8,8]],
+    adHead:['加购项目','价格'],addons:[['加密',0,8],['下睫毛',8,10],['卸除非本店睫毛',8,8]],
     lockBox:'会员价格不变：办理任意一张充值会员卡，即可按上表会员价扣款。余额不过期，可随意换款。',
     lockLink:'查看充值会员福利 ↓',
     mbTag:'充值会员',mbH2:'充值会员 · 会员特惠价',
@@ -958,10 +958,10 @@ function applyLang(){
   g('dir-h').textContent=t.dirH;g('ac-h').textContent=t.acH;g('ac-more').textContent=t.acMore;
   g('pr-tag').textContent=t.prTag;g('pr-h2').textContent=t.prH2;
   if(g('bd-b'))g('bd-b').textContent=t.bdB;if(g('bd-c'))g('bd-c').textContent=t.bdC;
-  g('pt-head').innerHTML='<div>'+t.ptHead[0]+'</div><div style="text-align:center">'+t.ptHead[1]+'</div><div style="text-align:center;color:#c0392b">'+t.ptHead[2]+'</div>';
+  g('pt-head').innerHTML='<div>'+t.ptHead[0]+'</div><div style="text-align:center">'+t.ptHead[1]+'</div>';
   g('price-lock-note').innerHTML='<div>'+t.priceLockNote[0]+'</div><div>'+t.priceLockNote[1]+'</div><button class="lock-btn" id="lock-btn">'+t.lockBtn+'</button>';
   g('addon-note').textContent=t.addonNote;
-  g('ad-head').innerHTML='<div>'+t.adHead[0]+'</div><div style="text-align:center">'+t.adHead[1]+'</div><div style="text-align:center;color:#c0392b">'+t.adHead[2]+'</div>';
+  g('ad-head').innerHTML='<div>'+t.adHead[0]+'</div><div style="text-align:center">'+t.adHead[1]+'</div>';color:#c0392b">'+t.adHead[2]+'</div>';
   g('rf-t').textContent=t.rfT;g('rf-s').textContent=t.rfS;g('rf-v').textContent=t.rfV;
   g('lock-box').textContent=t.lockBox;g('lock-link').textContent=t.lockLink;
   g('mb-tag').textContent=t.mbTag;g('mb-h2').textContent=t.mbH2;g('mb-intro').textContent=t.mbIntro;
@@ -986,10 +986,10 @@ function renderStatic(){
   var t=L();
   var pr=g('pr-rows');pr.innerHTML='';
   STYLES.forEach(function(s){
-    pr.innerHTML+='<div class="pt-row"><div><div class="pt-name">'+s.em+' '+(lang==='cn'?s.cn:s.en)+'</div><div class="pt-sub">'+(lang==='cn'?s.en:s.cn)+'</div></div>'+'<div class="pt-new">$'+s.p27+'</div><div class="pt-mem">$'+s.rp+'</div>'+'</div>';
+    pr.innerHTML+='<div class="pt-row"><div><div class="pt-name">'+s.em+' '+(lang==='cn'?s.cn:s.en)+'</div><div class="pt-sub">'+(lang==='cn'?s.en:s.cn)+'</div></div>'+'<div class="pt-price"><span class="pt-new">$'+s.p27+'</span><span class="pt-mem">('+(lang==='cn'?'会员':'member')+' $'+s.rp+')</span></div>'+'</div>';
   });
   var ad=g('ad-rows');ad.innerHTML='';
-  t.addons.forEach(function(x){ad.innerHTML+='<div class="pt-row"><div class="pt-name">'+x[0]+'</div><div class="pt-new">+$'+x[2]+'</div><div class="pt-mem">'+(x[1]===0?(lang==='cn'?'免费':'Free'):'+$'+x[1])+'</div></div>';});
+  t.addons.forEach(function(x){ad.innerHTML+='<div class="pt-row"><div class="pt-name">'+x[0]+'</div><div class="pt-price"><span class="pt-new">+$'+x[2]+'</span><span class="pt-mem">('+(lang==='cn'?'会员':'member')+' '+(x[1]===0?(lang==='cn'?'免费':'Free'):'+$'+x[1])+')</span></div></div>';});
   
   var pc=g('pk-card');pc.innerHTML='';
   t.pk.forEach(function(p){pc.innerHTML+='<div class="ir"><span class="ii">'+p.i+'</span><div><div class="il">'+p.l+'</div><div class="iv">'+p.v+'</div></div></div>';});
