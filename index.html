@@ -312,8 +312,6 @@ function showTab(t){
 </script>
 <div id="price-lock-note" style="background:var(--sl);border:1.5px solid var(--sand);border-radius:var(--r16);padding:13px 14px;margin-bottom:14px;font-size:13px;font-weight:600;color:var(--bronze);line-height:1.6;text-align:center">📢 2027 regular prices are now in effect. Members keep their member prices — no increase.</div>
   <div class="pn-badges">
-    
-    <button class="pn pn-c" id="bd-c" onclick="document.getElementById('reviews-sec').scrollIntoView({behavior:'smooth'})" style="cursor:pointer;font-family:inherit">💬 Client Reviews</button>
   </div>
   <div class="price-table">
     <div class="pt-head" id="pt-head"></div>
@@ -480,7 +478,7 @@ var TX={
     mbPop:'POPULAR',
     mbFine:'Birthday perk: cardholder only, once a year, available after 1 month of membership. Studio terms apply.',
     mbBtn:'📋 Copy WeChat ID to Join',mbCopied:'✅ Copied! Open WeChat → Add Contacts → Paste',addonNote:'Extra density / removal +$8, lower lashes +$10 (members: lower lashes +$8, extra density free). Mention it in Notes. Refills are 50% off.',
-    priceLockNote:['📢 2027 regular prices are now in effect.','Members keep their member prices — no increase.'],lockBtn:'💗 See Membership Details →',
+    priceLockNote:['💬 See what our clients say','Real reviews from real clients 🤍'],lockBtn:'💬 Client Reviews →',
     bdB:'',bdC:'💬 Client Reviews',
     prBtn:'Book Now',
     mgTag:'Manage Booking',mgH2:'Cancel / Reschedule',
@@ -959,7 +957,7 @@ function applyLang(){
   g('ct-h').textContent=t.ctH;g('ph-l').textContent=t.phL;g('wc-l').textContent=t.wcL;
   g('dir-h').textContent=t.dirH;g('ac-h').textContent=t.acH;g('ac-more').textContent=t.acMore;
   g('pr-tag').textContent=t.prTag;g('pr-h2').textContent=t.prH2;
-  if(g('bd-b'))g('bd-b').textContent=t.bdB;g('bd-c').textContent=t.bdC;
+  if(g('bd-b'))g('bd-b').textContent=t.bdB;if(g('bd-c'))g('bd-c').textContent=t.bdC;
   g('pt-head').innerHTML='<div>'+t.ptHead[0]+'</div><div style="text-align:center">'+t.ptHead[1]+'</div><div style="text-align:center;color:#c0392b">'+t.ptHead[2]+'</div>';
   g('price-lock-note').innerHTML='<div>'+t.priceLockNote[0]+'</div><div>'+t.priceLockNote[1]+'</div><button class="lock-btn" id="lock-btn">'+t.lockBtn+'</button>';
   g('addon-note').textContent=t.addonNote;
@@ -1048,7 +1046,7 @@ function init(){
   g('ac-more').addEventListener('click',function(){scrollSec('care-sec');});
   g('lock-link').addEventListener('click',function(){scrollSec('member-sec');});
   g('mb-btn').addEventListener('click',copyWx);
-  g('price-lock-note').addEventListener('click',function(e){if(e.target.closest('#lock-btn'))scrollSec('member-sec');});       /* ✅ scrollSec */
+  g('price-lock-note').addEventListener('click',function(e){if(e.target.closest('#lock-btn'))scrollSec('reviews-sec');});       /* ✅ scrollSec */
   g('lk-btn').addEventListener('click',lookupBooking);
   g('bn-bk').addEventListener('click',function(){scrollSec('book-sec');setNav(g('bn-bk'));});    /* ✅ scrollSec */
   g('bn-pr').addEventListener('click',function(){scrollSec('price-sec');setNav(g('bn-pr'));});   /* ✅ scrollSec */
