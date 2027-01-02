@@ -1051,7 +1051,7 @@ function init(){
   g('bn-bk').addEventListener('click',function(){scrollSec('book-sec');setNav(g('bn-bk'));});    /* ✅ scrollSec */
   g('bn-pr').addEventListener('click',function(){scrollSec('price-sec');setNav(g('bn-pr'));});   /* ✅ scrollSec */
   g('bn-mg').addEventListener('click',function(){scrollSec('price-sec');setNav(g('bn-mg'));setTimeout(function(){showTab('port')},350);});  /* ✅ scrollSec */
-  g('bn-lc').addEventListener('click',function(){window.open('https://maps.google.com/?q=7151+No+5+Rd+Richmond+BC','_blank');});     /* ✅ scrollSec */
+  g('bn-lc').addEventListener('click',function(){scrollSec('loc-sec');setNav(g('bn-lc'));});     /* ✅ scrollSec */
 }
 init();
 </script>
