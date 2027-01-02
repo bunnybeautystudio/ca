@@ -46,14 +46,14 @@ nav{background:var(--sand);padding:0 16px;position:sticky;top:0;z-index:200}
 .sec-tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-bottom:7px;display:flex;align-items:center;gap:7px}
 .sec-tag::before{content:'';width:14px;height:1.5px;background:var(--sand);display:block}
 .price-table{background:var(--w);border-radius:var(--r16);border:1px solid var(--bdr);overflow:hidden;margin-bottom:10px}
-.pt-head{display:grid;grid-template-columns:1fr 130px;background:var(--sl);padding:10px 14px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em;border-bottom:1px solid var(--bdr)}
-.pt-row{display:grid;grid-template-columns:1fr 130px;padding:12px 14px;border-bottom:1px solid var(--bdr);align-items:center}
+.pt-head{display:grid;grid-template-columns:1fr 130px;background:linear-gradient(to left,#efe4d2 0,#efe4d2 144px,transparent 144px),var(--sl);padding:10px 14px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em;border-bottom:1px solid var(--bdr)}
+.pt-row{display:grid;grid-template-columns:1fr 130px;background:linear-gradient(to left,#f7f1e6 0,#f7f1e6 144px,transparent 144px);padding:12px 14px;border-bottom:1px solid var(--bdr);align-items:center}
 .pt-row:last-child{border-bottom:none}
 .pt-name{font-size:14px;font-weight:500}.pt-sub{font-size:14px;color:var(--hint)}
 .pt-orig{font-size:13px;text-align:center;color:var(--bdr);text-decoration:line-through}
 .pt-new{font-size:16px;text-align:center;color:var(--bronze);font-weight:700}
 .pt-ret{font-size:15px;text-align:center;color:var(--sd);font-weight:600}
-.pt-std{font-size:13px;text-align:center;color:var(--hint);font-weight:400}.pt-price{position:relative;text-align:center;padding-bottom:14px}.pt-mem{position:absolute;right:2px;bottom:-2px;font-size:11px;color:#9a5b4f;font-weight:400;white-space:nowrap}.bc-mem{font-size:10.5px;color:#9a5b4f;margin-top:1px}
+.pt-std{font-size:13px;text-align:center;color:var(--hint);font-weight:400}.pt-price{position:relative;text-align:center;padding-bottom:18px}.pt-mem{position:absolute;right:-6px;bottom:-6px;font-size:11px;color:#9a5b4f;font-weight:400;white-space:nowrap}.bc-mem{font-size:10.5px;color:#9a5b4f;margin-top:1px}
 .conf-note{background:var(--w);border:1px solid var(--bdr);border-radius:var(--r16);padding:12px 16px;margin-bottom:12px;font-size:13px;color:var(--muted);line-height:1.9;text-align:center}
 .lock-btn{display:block;width:100%;margin-top:10px;background:var(--bronze);color:#fff;border:none;border-radius:var(--r10);padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .lock-box{font-size:12px;color:var(--muted);line-height:1.7;margin:2px 2px 6px}
@@ -478,7 +478,7 @@ var TX={
     mbPop:'POPULAR',
     mbFine:'Birthday perk: cardholder only, once a year, available after 1 month of membership. Studio terms apply.',
     mbBtn:'📋 Copy WeChat ID to Join',mbCopied:'✅ Copied! Open WeChat → Add Contacts → Paste',addonNote:'Extra density / removal +$8, lower lashes +$10 (members: lower lashes +$8, extra density free). Mention it in Notes. Refills are 50% off.',
-    priceLockNote:['💬 See what our clients say','Real reviews from real clients 🤍'],lockBtn:'💬 Client Reviews →',
+    priceLockNote:['💗 See what our clients say','Real reviews from real clients 🤍'],lockBtn:'💗 Client Reviews →',
     bdB:'',bdC:'💬 Client Reviews',
     prBtn:'Book Now',
     mgTag:'Manage Booking',mgH2:'Cancel / Reschedule',
@@ -557,7 +557,7 @@ var TX={
     mbPop:'最受欢迎',
     mbFine:'生日福利限持卡人本人 · 每年一次 · 办卡满 1 个月可用 · 解释权归本店所有',
     mbBtn:'📋 复制微信号，加我办卡',mbCopied:'✅ 已复制！打开微信 → 添加朋友 → 粘贴',addonNote:'加密 / 卸除非本店睫毛 +$8，下睫毛 +$10（会员下睫毛 +$8，加密免费），如需要请在备注中说明。',
-    priceLockNote:['💬 看看客人是怎么评价的','客人真实评价 🤍'],lockBtn:'💬 客人反馈 Client Reviews →',
+    priceLockNote:['💗 看看客人是怎么评价的','客人真实评价 🤍'],lockBtn:'💗 客人反馈 Client Reviews →',
     bdB:'',bdC:'💬 客人反馈 Client Reviews',
     prBtn:'立即预约',
     mgTag:'管理预约',mgH2:'取消 / 修改预约',
